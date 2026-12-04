@@ -1,36 +1,84 @@
+/* Tokens issus du design Figma (Fil rouge DSFR – IGN) */
+:root {
+    --font-family: "Inter", system-ui, sans-serif;
+
+    --title-size: 28px;
+    --title-line-height: 36px;
+    --body-size: 16px;
+    --body-line-height: 24px;
+
+    --text-default: #161616;
+    --text-inverted: #ffffff;
+    --background-default: #ffffff;
+    --background-alt: #f6f6f6;
+    --background-action-high: #000091;
+    --border-default: #eeeeee;
+
+    --radius-sm: 4px;
+    --padding-card: 24px;
+    --padding-button-x: 16px;
+    --padding-button-y: 8px;
+    --gap-stack: 16px;
+}
+
 body {
     background-color: rgb(225, 217, 233);
+    font-family: var(--font-family);
 }
 
-.container {
-display: flex;
-padding:  24px;
-flex-direction: column;
-align-items: flex-start;
-gap: 16px;
-align-self: stretch;
-
-border-radius: 4px;
-border-top : 5px solid #A1007E;
-color:  #161616;
-font-family: Inter;
-font-size: 28px;
-font-style: normal;
-font-weight: 700;
-line-height: 36px; 
-}
-
-
-button {
+.card {
+    box-sizing: border-box;
     display: flex;
-padding: 8px 16px;
-justify-content: center;
-align-items: center;
-gap: 12px;
-background-color: #A1007E;
-border-radius: 4px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-stack);
+    width: 242px;
+    padding: var(--padding-card);
+    background-color: var(--background-alt);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    color: var(--text-default);
 }
 
+.card__titre,
+.card__description {
+    margin: 0;
+    width: 100%;
+    overflow-wrap: break-word;
+}
 
+.card__titre {
+    font-size: var(--title-size);
+    line-height: var(--title-line-height);
+    font-weight: 700;
+}
 
+.card__description {
+    font-size: var(--body-size);
+    line-height: var(--body-line-height);
+    font-weight: 400;
+}
 
+.card__contenu {
+    width: 192px;
+    height: 80px;
+    overflow: hidden;
+    background-color: var(--background-default);
+}
+
+.bouton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--padding-button-y) var(--padding-button-x);
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--background-action-high);
+    color: var(--text-inverted);
+    font-family: var(--font-family);
+    font-size: var(--body-size);
+    line-height: var(--body-line-height);
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+}
